@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Você consegue fazer pulseiras de miçanga no tear? Descubra em 1 minuto</title>
+<meta name="description" content="Responda 7 perguntas e descubra seu perfil de artesã e a primeira pulseira de miçanga no tear ideal para você.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap">
+
+<!-- ============================================================
+     TROCAR-UTMIFY: colar aqui o script do pixel da UTMify da oferta das
+     PULSEIRAS (o mesmo formato do quiz de brincos: <script>(function(){var x_...=atob("...")...})();</script>).
+     NÃO reaproveitar o dos brincos: as vendas cairiam no dashboard errado.
+     O fbq('trackCustom','QuizEtapa') no fim da página só dispara quando esse pixel estiver carregado.
+     ============================================================ -->
+
+<!-- TROCAR-CASHFLOW: colar aqui o script do CashFlow da oferta das pulseiras
+     (no quiz de brincos: <script src="https://cashflow.mentoriaprocesso.com/t/p.js?w=...&o=..." ... async></script>) -->
+
+<!-- ============================================================
+     QUIZ + TSL — Pulseiras de Miçanga no Tear (24/11/2026)
+     Cópia da estrutura do quiz de Brincos de Miçanga (funis/micangasdajuh-quiz), com:
+       - perguntas, objeções, FAQ e vocabulário revisados com equipe/publico/pulseiras-miyuki/ESTUDO.md
+         (o público NÃO fala "módulo", "Miyuki", "Delica" nem "11/0": nos textos é "o pedacinho que se repete",
+         "miçanguinha", "gráfico", "tear", "fileira". Delica/Miyuki só na nota de custo.)
+       - preço: âncora SÓ em bracelete de tear, mostrando o trabalho (89% acham R$ 30 absurdo em "pulseira de miçanga")
+       - tela do mecanismo ("o pedacinho que se repete" + "não se desenha, se conta")
+       - tela de custo x preço de venda com prints reais (Mercado Livre, 24/11/2026)
+       - carrossel de depoimentos ESCONDIDO até chegarem os prints reais
+       - resultado personalizado + TSL
+     Checkouts, promo e pixel: tudo no objeto CONFIG logo abaixo.
+     ============================================================ -->
+<script>
+  // ====== CONFIG: tudo que precisa trocar antes de subir ======
+  window.CONFIG = {
+    CHECKOUT: '#TROCAR-CHECKOUT',             // plano único: Coleção Completa R$ 17,90 (link Wiapy)
+    PROMO_URL: '#TROCAR-PROMO'                // back redirect (página /promo); enquanto começar com "#", fica desligado
+  };
+  window.__indoParaCheckout = false;
+  (function () {
+    var url = window.CONFIG.PROMO_URL;
+    if (!url || url.charAt(0) === '#') return;
+    url = url + (url.indexOf('?') > 0 ? '&' : '?') + location.search.replace('?', '');
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    window.addEventListener('popstate', function () {
+      if (window.__indoParaCheckout) return;
+      setTimeout(function () { location.href = url; }, 1);
+    });
+  })();
+</script>
+
+<style>
+  :root{
+    --coral:#A8557A; --coral-esc:#8A3F61; --coral-nevoa:#F8ECF1;
+    --turq:#1D5F6A; --turq-esc:#123F47; --turq-claro:#2A7F8C; --turq-nevoa:#E6F1F2;
+    --mostarda:#D29A2E; --mostarda-claro:#FBF1DC;
+    --verde:#1FA463; --verde-esc:#178A52;
+    --tinta:#233039; --cinza:#5F7079; --creme:#FDF9F4; --borda:#EFE6DC;
+    --sans:"Inter",system-ui,sans-serif; --serif:"Fraunces",Georgia,serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--creme);color:var(--tinta);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  button{font-family:inherit}
+  .script{font-family:var(--serif);font-style:italic;font-weight:600}
+  .cr{color:var(--coral)} .tq{color:var(--turq)}
+
+  /* ---------- topo do quiz ---------- */
+  .topo{position:sticky;top:0;z-index:20;background:var(--creme);padding:12px 16px 10px;border-bottom:1px solid var(--borda)}
+  .topo-in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .voltar{width:34px;height:34px;border-radius:50%;border:1px solid var(--borda);background:#fff;color:var(--tinta);font-size:18px;cursor:pointer;flex:none}
+  .voltar[hidden]{visibility:hidden;display:block}
+  .barra-prog{flex:1;height:8px;background:#EDE3D8;border-radius:10px;overflow:hidden}
+  .barra-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--mostarda));border-radius:10px;transition:width .45s ease}
+  .marca{font-weight:800;font-size:12.5px;letter-spacing:.6px;color:var(--turq);text-transform:uppercase;white-space:nowrap}
+
+  /* ---------- telas ---------- */
+  main{max-width:520px;margin:0 auto;padding:22px 16px 60px}
+  .tela{display:none;animation:entra .35s ease}
+  .tela.ativa{display:block}
+  @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .tela h1{font-size:clamp(26px,7vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.5px;text-align:center}
+  .tela h2{font-size:clamp(22px,6vw,27px);line-height:1.2;font-weight:800;letter-spacing:-.4px;text-align:center;margin-bottom:6px}
+  .tela .apoio{color:var(--cinza);text-align:center;font-size:15.5px;margin:10px auto 0;max-width:440px}
+  .passo{display:block;text-align:center;color:var(--coral);font-weight:700;font-size:12.5px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+
+  /* intro */
+  .intro-img{border-radius:22px;overflow:hidden;margin:18px 0 18px;box-shadow:0 14px 34px -18px rgba(35,48,57,.45)}
+  .intro-img img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .selos{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--cinza);font-size:13.5px;margin-top:14px}
+  .selos span{display:inline-flex;align-items:center;gap:5px}
+
+  /* botoes */
+  .btn{display:block;width:100%;border:0;cursor:pointer;background:var(--verde);color:#fff;font-weight:800;font-size:17px;letter-spacing:.3px;
+    padding:18px 20px;border-radius:14px;text-align:center;text-decoration:none;box-shadow:0 6px 0 var(--verde-esc);transition:transform .1s}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--verde-esc)}
+  .btn.pulsa{animation:pulsa 2s infinite}
+  @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+  .btn.simples{background:#fff;color:var(--turq);border:2px solid var(--turq);box-shadow:none;font-size:15px}
+
+  /* opcoes */
+  .opcoes{display:grid;gap:11px;margin-top:22px}
+  .op{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid var(--borda);border-radius:16px;
+    padding:15px 16px;font-size:16px;font-weight:600;color:var(--tinta);cursor:pointer;transition:border-color .15s,transform .1s,background .15s}
+  .op:hover{border-color:#E2C2D1}
+  .op:active{transform:scale(.985)}
+  .op.marcada{border-color:var(--coral);background:var(--coral-nevoa)}
+  .op .em{font-size:24px;flex:none;width:34px;text-align:center}
+  .op small{display:block;font-weight:500;color:var(--cinza);font-size:13.5px;margin-top:2px}
+  .op .seta{margin-left:auto;color:#C9B8A8;font-size:20px}
+
+  .grade-img{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .op-img{background:#fff;border:2px solid var(--borda);border-radius:16px;padding:6px 6px 9px;cursor:pointer;text-align:center;font-weight:700;font-size:13.5px;color:var(--tinta);transition:border-color .15s,transform .1s}
+  .op-img img{width:100%;aspect-ratio:170/300;object-fit:cover;border-radius:11px;margin-bottom:7px;background:#f6efe7}
+  .op-img.marcada{border-color:var(--coral);background:var(--coral-nevoa)}
+  .op-img:active{transform:scale(.97)}
+
+  /* nome */
+  .campo{width:100%;margin-top:22px;padding:17px 16px;border:2px solid var(--borda);border-radius:14px;font-size:17px;font-family:inherit;background:#fff}
+  .campo:focus{outline:none;border-color:var(--coral)}
+  .pular{display:block;margin:14px auto 0;background:none;border:0;color:var(--cinza);text-decoration:underline;font-size:14px;cursor:pointer}
+
+  /* carregando */
+  .carrega{text-align:center;padding-top:30px}
+  .anel{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;background:conic-gradient(var(--coral) var(--p,0%),#EDE3D8 0);display:grid;place-items:center;transition:--p .2s}
+  .anel b{width:74px;height:74px;border-radius:50%;background:var(--creme);display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--coral)}
+  .checklist{list-style:none;text-align:left;max-width:340px;margin:22px auto 0;display:grid;gap:11px}
+  .checklist li{display:flex;gap:10px;align-items:center;color:#B7A99B;font-weight:600;font-size:15px;transition:color .3s}
+  .checklist li i{width:22px;height:22px;border-radius:50%;border:2px solid #DCCFC1;flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff;transition:all .3s}
+  .checklist li.ok{color:var(--tinta)}
+  .checklist li.ok i{background:var(--verde);border-color:var(--verde)}
+
+  /* cartoes de conteudo */
+  .cartao{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:20px 18px;margin-top:18px}
+  .grande-nao{display:block;text-align:center;font-size:34px;font-weight:800;color:var(--coral);letter-spacing:-.5px;margin:8px 0 2px}
+  .txt p{font-size:16px;margin-top:12px}
+  .txt p b{color:var(--tinta)}
+  .foto-arred{border-radius:16px;overflow:hidden;margin-top:16px;border:1px solid var(--borda)}
+  .lista-anat{list-style:none;display:grid;gap:10px;margin-top:14px}
+  .lista-anat li{display:flex;gap:11px;align-items:flex-start;font-size:15px}
+  .lista-anat .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--turq);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+  .destaque-caixa{background:var(--turq-nevoa);border-left:4px solid var(--turq);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:15.5px}
+  .destaque-caixa.coral{background:var(--coral-nevoa);border-color:var(--coral)}
+
+  /* custo x venda */
+  .conta{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:18px}
+  .lado{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:16px 10px;text-align:center}
+  .lado .rot{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--cinza)}
+  .lado .val{font-size:30px;font-weight:800;line-height:1.1;margin-top:6px}
+  .lado .val small{display:block;font-size:13px;font-weight:600;color:var(--cinza)}
+  .lado.custo .val{color:var(--turq)}
+  .lado.venda{border-color:#E2C2D1;background:var(--coral-nevoa)}
+  .lado.venda .val{color:var(--coral)}
+  .conta .seta{font-size:24px;color:var(--mostarda);font-weight:800}
+  .nota{font-size:12.5px;color:var(--cinza);text-align:center;margin-top:12px}
+
+  /* trilho que desliza */
+  .trilho{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:18px -16px 0;padding:4px 16px 8px;cursor:grab}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho figure{flex:none;width:210px}
+  .trilho img{width:100%;height:auto;border-radius:14px;border:1px solid var(--borda);background:#fff;pointer-events:none;user-select:none}
+  .trilho.amostras figure{width:230px}
+
+  /* depoimentos (um por vez) */
+  .deps{position:relative;margin-top:18px}
+  .dep-janela{overflow:hidden;border-radius:18px}
+  .dep-fila{display:flex;transition:transform .45s ease}
+  .dep-fila figure{flex:none;width:100%;display:flex;justify-content:center}
+  .dep-fila img{width:min(100%,330px);height:auto;border-radius:18px;border:1px solid var(--borda)}
+  .dep-seta{position:absolute;top:44%;width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:22px;color:var(--tinta);cursor:pointer;z-index:2}
+  .dep-seta.ant{left:-4px} .dep-seta.prox{right:-4px}
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#DCCFC1;transition:all .3s}
+  .dots i.on{background:var(--coral);width:22px;border-radius:6px}
+
+  .acao{margin-top:24px}
+
+  /* ================= TSL ================= */
+  .tsl{max-width:640px}
+  .resultado{background:linear-gradient(160deg,var(--turq),var(--turq-esc));color:#fff;border-radius:22px;padding:22px 18px;text-align:center}
+  .resultado .rot{font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#9EE0E8}
+  .resultado h2{color:#fff;margin:8px 0 4px}
+  .resultado p{color:#D6EBEE;font-size:15px}
+  .res-grid{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;text-align:left;margin-top:16px;background:rgba(255,255,255,.08);border-radius:16px;padding:10px}
+  .res-grid img{border-radius:12px;width:110px;aspect-ratio:170/300;object-fit:cover;background:#fff}
+  .res-grid b{display:block;font-size:16px;color:#fff}
+  .res-grid span{font-size:14px;color:#D6EBEE}
+  .medidores{display:grid;gap:9px;margin-top:16px;text-align:left}
+  .medidor{font-size:13.5px;color:#D6EBEE}
+  .medidor div{height:8px;background:rgba(255,255,255,.15);border-radius:8px;margin-top:4px;overflow:hidden}
+  .medidor div i{display:block;height:100%;border-radius:8px;background:var(--mostarda)}
+
+  .carta{margin-top:30px}
+  .carta h2{text-align:left;margin:34px 0 4px;font-size:clamp(23px,6vw,29px)}
+  .carta p{font-size:17px;margin-top:14px;line-height:1.65}
+  .carta p.grifo{font-weight:700}
+  .carta .marca-texto{background:linear-gradient(transparent 58%,#FFE2A3 0)}
+  .carta ul.checks{list-style:none;margin-top:14px;display:grid;gap:9px}
+  .carta ul.checks li{display:flex;gap:10px;font-size:16px}
+  .carta ul.checks li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--verde);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+  .carta ul.x li:before{content:"✕";background:#C9B8A8}
+  .citacao{border-left:4px solid var(--coral);padding:6px 0 6px 16px;margin-top:16px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--tinta)}
+
+  .objecoes{display:grid;gap:12px;margin-top:16px}
+  .obj{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:16px}
+  .obj b{display:block;font-size:16px;margin-bottom:4px}
+  .obj span{font-size:15px;color:var(--cinza)}
+
+  .bonus-lista{display:grid;gap:12px;margin-top:16px}
+  .bonus{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--borda);border-radius:16px;padding:10px}
+  .bonus img{border-radius:10px;width:96px;height:54px;object-fit:cover}
+  .bonus b{font-size:14.5px;display:block;line-height:1.3}
+  .bonus s{color:var(--cinza);font-size:13px}
+  .bonus em{font-style:normal;color:var(--verde);font-weight:800;font-size:13px;margin-left:4px}
+
+  /* planos */
+  .planos{display:grid;gap:16px;margin-top:20px}
+  .plano{background:#fff;border:2px solid var(--borda);border-radius:20px;padding:22px 18px;position:relative}
+  .plano.top{border-color:var(--coral);box-shadow:0 18px 40px -22px rgba(168,85,122,.5)}
+  .fita{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:6px 14px;border-radius:30px;white-space:nowrap}
+  .plano-nome{font-weight:800;font-size:19px;text-align:center}
+  .de{text-align:center;color:var(--cinza);font-size:14.5px;margin-top:6px}
+  .de .eco{background:var(--mostarda-claro);color:#946812;font-weight:800;font-size:12.5px;padding:3px 9px;border-radius:20px;margin-left:6px}
+  .preco{text-align:center;font-size:46px;font-weight:800;line-height:1;margin:8px 0 4px;color:var(--tinta)}
+  .preco small{font-size:19px;vertical-align:top;margin-right:3px}
+  .plano .obs{text-align:center;color:var(--cinza);font-size:14px;margin-bottom:14px}
+  .plano ul{list-style:none;display:grid;gap:7px;margin-bottom:18px}
+  .plano li{font-size:15px;display:flex;gap:8px}
+  .plano li:before{content:"✓";color:var(--verde);font-weight:800}
+  .plano li.bn:before{content:"🎁"}
+  .timer{text-align:center;background:var(--coral-nevoa);color:var(--coral-esc);border-radius:10px;padding:8px;font-size:14px;font-weight:700;margin-bottom:14px}
+  .microaviso{text-align:center;font-size:13px;color:var(--cinza);margin-top:10px}
+  .selos-pg{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--cinza);margin-top:12px}
+
+  .garantia{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--borda);border-radius:18px;padding:16px;margin-top:26px}
+  .selo{width:76px;height:76px;border-radius:50%;background:var(--mostarda);color:#fff;display:grid;place-items:center;text-align:center;line-height:1;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}
+  .selo b{font-size:28px;display:block} .selo span{font-size:11px;font-weight:700;text-transform:uppercase}
+  .garantia p{font-size:15px;color:var(--cinza)} .garantia h3{font-size:17px;margin-bottom:4px}
+
+  details{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:14px 16px;margin-top:10px}
+  summary{font-weight:700;cursor:pointer;font-size:15.5px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";float:right;color:var(--coral);font-weight:800}
+  details[open] summary:after{content:"–"}
+  details p{font-size:15px;color:var(--cinza);margin-top:8px}
+
+  .ps{margin-top:30px;font-size:16px;background:var(--mostarda-claro);border-radius:16px;padding:16px}
+  footer{text-align:center;color:var(--cinza);font-size:12.5px;padding:30px 16px 40px;line-height:1.7}
+
+  .fixo{position:fixed;left:0;right:0;bottom:0;background:rgba(253,249,244,.96);backdrop-filter:blur(6px);border-top:1px solid var(--borda);padding:10px 16px;z-index:30;transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+  .fixo.mostra{transform:none;visibility:visible}
+  .fixo .btn{max-width:520px;margin:0 auto;padding:14px;font-size:16px}
+
+  /* foto da tela do mecanismo: proporção perto do quadrado, sem esticar */
+  .foto-arred img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 50%}
+
+  /* seta "role para baixo": some quando chega no fim */
+  .descer{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:29;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+    background:var(--coral);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(168,85,122,.45);opacity:0;pointer-events:none;transition:opacity .3s,bottom .3s}
+  .descer svg{width:22px;height:22px}
+  .descer.on{opacity:.95;pointer-events:auto;animation:quica 1.4s ease-in-out infinite}
+  .descer.alto{bottom:88px}
+  @keyframes quica{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* TSL enxuta */
+  .faixa{position:sticky;top:0;z-index:25;margin:-22px -16px 18px;background:var(--coral);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;font-size:13.5px;letter-spacing:.2px}
+  .faixa .relogio{background:#fff;color:var(--coral);padding:3px 9px;border-radius:7px;font-variant-numeric:tabular-nums;margin-left:4px}
+  .gancho{font-size:17px;text-align:center;margin:24px 6px 0;line-height:1.5}
+  .tsl h2.tit{margin:36px 0 14px}
+  .versus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vs{border-radius:16px;padding:14px 12px}
+  .vs.ruim{background:#F4EEE8;color:var(--cinza)}
+  .vs.bom{background:var(--turq-nevoa);border:2px solid var(--turq);color:var(--tinta)}
+  .vs-rot{display:block;font-weight:800;font-size:13.5px;margin-bottom:9px;color:var(--tinta)}
+  .vs ul{list-style:none;display:grid;gap:8px;font-size:13.5px;line-height:1.35}
+  .vs li{display:flex;gap:6px}
+  .vs.ruim li:before{content:"✕";color:#C0563F;font-weight:800}
+  .vs.bom li:before{content:"✓";color:var(--verde);font-weight:800}
+  .tsl .citacao{border:0;text-align:center;background:var(--coral-nevoa);border-radius:14px;padding:14px;margin-top:14px;font-size:19px}
+  .tsl .citacao b{color:var(--coral)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .stats div{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:10px 4px;text-align:center}
+  .stats b{display:block;font-size:22px;color:var(--coral);font-weight:800;line-height:1.1}
+  .stats span{display:block;font-size:11.5px;color:var(--cinza);line-height:1.2;margin-top:2px}
+  .tsl .objecoes{gap:9px}
+  .tsl .obj{display:flex;gap:12px;align-items:center;padding:12px 14px}
+  .tsl .obj .oi{font-size:24px;flex:none}
+  .tsl .obj b{font-size:15px;margin:0}
+  .tsl .obj span{font-size:14px}
+  .tsl details{margin-top:8px}
+  .tsl .ps{margin-top:26px}
+
+  /* v3: o texto inteiro, em blocos visuais */
+  .tsl p.corpo{font-size:16.5px;line-height:1.6;margin-top:12px}
+  .tempo{list-style:none;margin-top:16px;position:relative;display:grid;gap:12px}
+  .tempo:before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:2px;background:#EBDDD0}
+  .tempo li{display:flex;gap:12px;align-items:flex-start;position:relative}
+  .tempo .ti{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--borda);display:grid;place-items:center;font-size:20px;z-index:1}
+  .tempo li div{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.45}
+  .tempo li:last-child .ti{border-color:var(--coral);background:var(--coral-nevoa)}
+  .virada{margin-top:16px;text-align:center;font-size:20px;font-weight:600;background:var(--tinta);color:#fff;border-radius:14px;padding:14px}
+  .virada b{color:#F2BDD2}
+  .cartao-mec{background:var(--mostarda-claro);border-radius:16px;padding:14px 16px;margin-top:14px}
+  .cm-rot{display:block;font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:#946812;margin-bottom:4px}
+  .cartao-mec p{font-size:15.5px;line-height:1.5}
+  .beneficios{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .beneficios div{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:12px;font-size:14px;line-height:1.4}
+  .beneficios span{display:block;font-size:22px;margin-bottom:4px}
+  .anat{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .anat div{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:11px 12px;font-size:14px;line-height:1.3}
+  .anat .larga{grid-column:1/-1}
+  .anat .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--turq);color:#fff;font-weight:800;font-size:12px;margin-bottom:5px}
+  .anat b{display:block;font-size:14.5px}
+  .anat small{color:var(--cinza);font-size:13px}
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
+  .tags span{background:#fff;border:1px solid var(--borda);border-radius:30px;padding:6px 11px;font-size:13.5px;font-weight:600}
+  .tags.canais span{background:var(--turq-nevoa);border-color:transparent;color:var(--turq-esc)}
+  .niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .nv{border-radius:14px;padding:12px 8px;text-align:center;line-height:1.25}
+  .nv b{display:block;font-size:26px;font-weight:800}
+  .nv span{display:block;font-weight:700;font-size:13.5px}
+  .nv small{display:block;font-size:11.5px;color:var(--cinza);margin-top:3px}
+  .nv.f{background:#E3F6EC}.nv.f b{color:var(--verde)}
+  .nv.m{background:var(--mostarda-claro)}.nv.m b{color:#C98A0C}
+  .nv.a{background:var(--coral-nevoa)}.nv.a b{color:var(--coral)}
+  .tsl .obj{align-items:flex-start}
+  .dores3{display:grid;gap:10px;margin-top:16px}
+  .dores3 div{background:var(--turq-esc);color:#fff;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:34px 1fr;column-gap:10px;row-gap:3px}
+  .dores3 .di{grid-row:span 2;font-size:24px}
+  .dores3 b{font-size:15.5px}
+  .dores3 small{font-size:14px;color:#BFE0E4;line-height:1.45}
+  .usos div b{display:block;font-size:15px;margin-bottom:2px;color:var(--tinta)}
+  .tsl .obj span{line-height:1.45}
+
+
+  /* ---------- pulseiras: ajustes sobre o CSS dos brincos ---------- */
+  .foto-arred.mod img{aspect-ratio:auto;object-fit:contain;background:#fff}
+  .legenda-foto{font-size:12.5px;color:var(--cinza);text-align:center;margin-top:8px}
+  .cena{border-radius:18px;overflow:hidden;margin-top:16px;box-shadow:0 14px 34px -20px rgba(35,48,57,.45)}
+  .cena img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .materiais{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .materiais img{width:100%;height:auto;border-radius:12px;border:1px solid var(--borda);background:#fff}
+  .materiais figcaption{font-size:12px;color:var(--cinza);text-align:center;margin-top:5px;line-height:1.35}
+  .contas{list-style:none;display:grid;gap:7px;margin-top:12px;font-size:14.5px}
+  .contas li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--borda);padding-bottom:6px}
+  .contas li b{white-space:nowrap}
+  .contas li.tot{border:0;font-weight:800;color:var(--turq)}
+  .bonus .ic{width:96px;height:54px;border-radius:10px;display:grid;place-items:center;font-size:26px;background:var(--coral-nevoa)}
+  /* ===== TSL V3 (27/11, igual à dos brincos): blocos novos ===== */
+  .tsl h2.tit{margin:34px 0 12px}
+  .vaga{text-align:center;font-weight:900;font-size:clamp(21px,5.8vw,25px);line-height:1.3;letter-spacing:-.2px;text-transform:uppercase;color:#111}
+  .vaga .mk{padding:0 5px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .mk.am{background:#FFD21F} .mk.vd{background:#1FA463;color:#fff} .mk.vm{background:#E53935;color:#fff}
+  .vaga-sub{text-align:center;font-weight:800;font-size:18px;line-height:1.4;margin-top:16px;color:#111}
+  .vaga-ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:#1FA463;color:#fff;font-size:18px;vertical-align:-5px;margin-right:6px}
+  .check{list-style:none;display:grid;gap:9px;margin-top:16px}
+  .check li{display:flex;gap:10px;font-size:15.5px;line-height:1.45}
+  .check li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:6px;background:var(--verde);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+  .bn-lista{display:grid;gap:8px;margin-top:14px}
+  .bn-lista .bn{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--borda);border-radius:14px;padding:10px 12px;font-size:14.5px}
+  .bn-lista .bn .bi{flex:none;font-size:20px}
+  .bn-lista .bn b{flex:1;line-height:1.3}
+  .bn-lista .bn s{color:var(--cinza);font-size:13px;white-space:nowrap}
+  .bn-total{margin-top:10px;background:var(--coral-nevoa);border:1px dashed #E2B3C6;border-radius:14px;padding:12px;text-align:center;font-size:15px}
+  .bn-total b{color:var(--coral-esc)}
+  .plano-dias .tempo li div b{display:block;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--coral)}
+  .tsl .planos{margin-top:34px}
+  .preco-curto{background:#fff;border:2px solid var(--coral);border-radius:18px;padding:16px;text-align:center;margin-top:24px}
+  .preco-curto .de2{color:var(--cinza);font-size:14px}
+  .preco-curto .por{font-size:40px;font-weight:900;line-height:1.05;margin:4px 0 2px}
+  .preco-curto .por small{font-size:18px;vertical-align:top}
+</style>
+</head>
+<body>
+
+<div class="topo" id="topo">
+  <div class="topo-in">
+    <button class="voltar" id="voltar" type="button" aria-label="Voltar" hidden>‹</button>
+    <div class="barra-prog"><i id="prog"></i></div>
+    <span class="marca">Miçanga no Tear</span>
+  </div>
+</div>
+
+<main id="quiz">
+
+  <!-- 0 · ABERTURA -->
+  <section class="tela ativa" data-t="intro">
+    <span class="passo">Teste gratuito · 1 minuto</span>
+    <h1>Você consegue fazer pulseiras de miçanga no tear <span class="script cr">que parecem de loja?</span></h1>
+    <p class="apoio">Responda 8 perguntas rápidas e descubra o seu perfil de artesã e qual pulseira você deveria fazer primeiro.</p>
+    <div class="intro-img"><img src="assets/hero-quiz-720.webp" srcset="assets/hero-quiz-420.webp 420w, assets/hero-quiz-720.webp 720w" sizes="(max-width:520px) 92vw, 488px" alt="Mulher sorrindo e mostrando quatro pulseiras largas de miçanga tecidas no tear no braço" width="720" height="720" fetchpriority="high"></div>
+    <button class="btn pulsa" data-ir="proxima">QUERO DESCOBRIR</button>
+    <div class="selos"><span>✓ Gratuito</span><span>✓ Sem cadastro</span><span>✓ Resultado na hora</span></div>
+  </section>
+
+  <!-- 1 -->
+  <section class="tela" data-t="q" data-chave="experiencia">
+    <span class="passo">Pergunta 1 de 8</span>
+    <h2>Você já fez pulseira de miçanga no tear?</h2>
+    <div class="opcoes">
+      <button class="op" data-v="nunca"><span class="em">🌱</span><span>Nunca, seria minha primeira vez</span><span class="seta">›</span></button>
+      <button class="op" data-v="outra"><span class="em">📿</span><span>Já fiz outras peças de miçanga, no tear nunca</span><span class="seta">›</span></button>
+      <button class="op" data-v="travou"><span class="em">😩</span><span>Já tentei, mas travei no começo</span><span class="seta">›</span></button>
+      <button class="op" data-v="faz"><span class="em">💎</span><span>Já faço, quero desenhos novos</span><span class="seta">›</span></button>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="tela" data-t="q" data-chave="trava">
+    <span class="passo">Pergunta 2 de 8</span>
+    <h2>O que mais te faz pensar <span class="script cr">"não é para mim"</span>?</h2>
+    <p class="apoio">Seja sincera, é isso que define o seu plano.</p>
+    <div class="opcoes">
+      <button class="op" data-v="dom"><span class="em">🤷‍♀️</span><span>Não tenho paciência<small>acho que é dom, não é pra mim</small></span><span class="seta">›</span></button>
+      <button class="op" data-v="barata"><span class="em">💸</span><span>Miçanga é coisa barata<small>ninguém paga por isso</small></span><span class="seta">›</span></button>
+      <button class="op" data-v="material"><span class="em">🛒</span><span>O material é caro<small>e não acho na minha cidade</small></span><span class="seta">›</span></button>
+      <button class="op" data-v="vendo"><span class="em">👀</span><span>Só aprendo vendo<small>o gráfico sozinho eu não entendo</small></span><span class="seta">›</span></button>
+      <button class="op" data-v="pinterest"><span class="em">📌</span><span>Acho de graça no Pinterest</span><span class="seta">›</span></button>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="tela" data-t="q" data-chave="objetivo">
+    <span class="passo">Pergunta 3 de 8</span>
+    <h2>O que você quer fazer com as suas pulseiras?</h2>
+    <div class="opcoes">
+      <button class="op" data-v="usar"><span class="em">💃</span><span>Usar, ter uma pulseira que ninguém tem</span><span class="seta">›</span></button>
+      <button class="op" data-v="presentear"><span class="em">🎁</span><span>Presentear filha, amiga, mãe</span><span class="seta">›</span></button>
+      <button class="op" data-v="vender"><span class="em">💰</span><span>Vender e ter uma renda extra</span><span class="seta">›</span></button>
+      <button class="op" data-v="relaxar"><span class="em">🧘‍♀️</span><span>Relaxar, desligar a cabeça</span><span class="seta">›</span></button>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="tela" data-t="q" data-chave="desenho">
+    <span class="passo">Pergunta 4 de 8</span>
+    <h2>Qual dessas você faria <span class="script cr">primeiro?</span></h2>
+    <p class="apoio">Todos esses estilos estão no guia, com gráfico e passo a passo.</p>
+    <div class="grade-img">
+      <button class="op-img" data-v="chevron"><img src="assets/quiz/chevron.webp" alt="Pulseira de miçanga com chevron preto e dourado" width="170" height="300">Chevron</button>
+      <button class="op-img" data-v="onca"><img src="assets/quiz/onca.webp" alt="Pulseira de miçanga com estampa de oncinha" width="170" height="300">Oncinha</button>
+      <button class="op-img" data-v="olho"><img src="assets/quiz/olho.webp" alt="Pulseira de miçanga com olho grego" width="170" height="300">Olho grego</button>
+      <button class="op-img" data-v="losango"><img src="assets/quiz/losango.webp" alt="Pulseira de miçanga com losangos vermelhos" width="170" height="300">Losango</button>
+      <button class="op-img" data-v="greca"><img src="assets/quiz/greca.webp" alt="Pulseira de miçanga com greca geométrica" width="170" height="300">Geométrico</button>
+      <button class="op-img" data-v="floral"><img src="assets/quiz/floral.webp" alt="Pulseira de miçanga floral com rosa sobre fundo preto" width="170" height="300">Floral</button>
+    </div>
+  </section>
+
+  <!-- 5 · TEAR (depois das perguntas positivas, para a objeção não aparecer cedo) -->
+  <section class="tela" data-t="q" data-chave="tear">
+    <span class="passo">Pergunta 5 de 8</span>
+    <h2>Você já tem um tear de miçanga?</h2>
+    <p class="apoio">Não se preocupe: isso não vai ser um problema.</p>
+    <div class="opcoes">
+      <button class="op" data-v="tem"><span class="em">🧵</span><span>Já tenho</span><span class="seta">›</span></button>
+      <button class="op" data-v="nao"><span class="em">🙋‍♀️</span><span>Ainda não tenho</span><span class="seta">›</span></button>
+      <button class="op" data-v="naosei"><span class="em">🤔</span><span>Nem sei direito o que é um tear</span><span class="seta">›</span></button>
+    </div>
+  </section>
+
+  <!-- SEM TEAR: só aparece para quem respondeu "ainda não" ou "nem sei" (data-se)
+       ⚠️ o bônus "Monte seu Tear em Casa" AINDA PRECISA SER PRODUZIDO antes de subir -->
+  <section class="tela" data-t="info" data-se="tear:nao,naosei">
+    <span class="passo">Sobre o tear</span>
+    <h2>Não tem tear? <span class="script cr">Você monta o seu.</span></h2>
+    <div class="txt"><p>O tear é só <b>uma moldura que segura os fios esticados</b>. Com o bônus <b>Monte seu Tear em Casa</b>, você faz o seu do zero, com material simples e barato.</p></div>
+    <div class="foto-arred"><img src="assets/cenas/tear-720.webp" srcset="assets/cenas/tear-420.webp 420w, assets/cenas/tear-720.webp 720w" sizes="(max-width:520px) 92vw, 488px" alt="Mulher segurando o tear com uma pulseira de miçanga em andamento" width="720" height="900" loading="lazy" style="aspect-ratio:1/1;object-fit:cover;object-position:center 40%"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+      <div class="lado" style="padding:14px 10px"><div style="font-size:28px">📦</div><b style="display:block;font-size:15px;margin-top:4px">De caixa de sapato</b><small style="color:var(--cinza);font-size:13px">para começar hoje</small></div>
+      <div class="lado" style="padding:14px 10px"><div style="font-size:28px">🪵</div><b style="display:block;font-size:15px;margin-top:4px">De madeira e prego</b><small style="color:var(--cinza);font-size:13px">firme, para muitas pulseiras</small></div>
+    </div>
+    <p class="nota" style="margin-top:10px">Com a lista do que comprar e como esticar os fios na largura dos gráficos.</p>
+    <div class="acao"><button class="btn" data-ir="proxima">ÓTIMO, VAMOS CONTINUAR</button></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="tela" data-t="q" data-chave="tempo">
+    <span class="passo">Pergunta 6 de 8</span>
+    <h2>Quanto tempo você tem por dia?</h2>
+    <div class="opcoes">
+      <button class="op" data-v="muito"><span class="em">🙌</span><span>Tenho bastante tempo livre</span><span class="seta">›</span></button>
+      <button class="op" data-v="medio"><span class="em">⏰</span><span>De 1 a 3 horas</span><span class="seta">›</span></button>
+      <button class="op" data-v="pouco"><span class="em">🌙</span><span>Pouquinho, só à noite</span><span class="seta">›</span></button>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="tela" data-t="q" data-chave="orcamento">
+    <span class="passo">Pergunta 7 de 8</span>
+    <h2>Quanto você pode investir em material para começar?</h2>
+    <div class="opcoes">
+      <button class="op" data-v="20"><span class="em">🪙</span><span>Até R$ 20</span><span class="seta">›</span></button>
+      <button class="op" data-v="50"><span class="em">💵</span><span>De R$ 20 a R$ 50</span><span class="seta">›</span></button>
+      <button class="op" data-v="100"><span class="em">💰</span><span>De R$ 50 a R$ 100</span><span class="seta">›</span></button>
+      <button class="op" data-v="mais"><span class="em">💎</span><span>Mais de R$ 100</span><span class="seta">›</span></button>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="tela" data-t="q" data-chave="aprender">
+    <span class="passo">Pergunta 8 de 8</span>
+    <h2>Como você aprende melhor?</h2>
+    <div class="opcoes">
+      <button class="op" data-v="folha"><span class="em">📄</span><span>Com o desenho na minha frente, no meu ritmo</span><span class="seta">›</span></button>
+      <button class="op" data-v="video"><span class="em">📱</span><span>Vendo vídeo</span><span class="seta">›</span></button>
+      <button class="op" data-v="aovivo"><span class="em">👩‍🏫</span><span>Só aprendo vendo alguém fazer</span><span class="seta">›</span></button>
+    </div>
+  </section>
+
+  <!-- NOME -->
+  <section class="tela" data-t="nome">
+    <span class="passo">Quase lá</span>
+    <h2>Como posso te chamar?</h2>
+    <p class="apoio">Vou usar só para montar o seu resultado.</p>
+    <input class="campo" id="nome" type="text" maxlength="24" autocomplete="given-name" placeholder="Seu primeiro nome">
+    <div class="acao"><button class="btn" id="btn-nome">VER MEU RESULTADO</button></div>
+    <button class="pular" id="pular-nome" type="button">prefiro não dizer</button>
+  </section>
+
+  <!-- CARREGANDO -->
+  <section class="tela" data-t="carrega">
+    <div class="carrega">
+      <div class="anel" id="anel"><b id="pct">0%</b></div>
+      <h2>Montando o seu plano…</h2>
+      <ul class="checklist" id="checklist">
+        <li><i>✓</i>Analisando as suas respostas</li>
+        <li><i>✓</i>Separando os desenhos do seu nível</li>
+        <li><i>✓</i>Calculando o custo da sua primeira pulseira</li>
+        <li><i>✓</i>Escolhendo a sua primeira pulseira</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MECANISMO: o pedacinho que se repete (mecanismo interno: "O Módulo que se Repete"; o nome NÃO aparece no texto) -->
+  <section class="tela" data-t="info">
+    <span class="passo">Antes do resultado</span>
+    <h2>Precisa ter dom ou experiência?</h2>
+    <span class="grande-nao">A resposta é NÃO.</span>
+    <div class="txt">
+      <p id="mec-intro">Pulseira de tear <b>não se desenha. Se conta.</b></p>
+      <p>E você nem conta a pulseira inteira. Toda pulseira de tear é <b>um pedacinho de desenho que se repete</b> ao longo da faixa. Você conta umas 10 fileiras, e o resto é <b>repetir</b>.</p>
+      <p>É como refrão de música: ninguém decora a música inteira, decora o refrão, e ele volta. O tear só segura os fios; <b>quem faz o desenho é a contagem.</b></p>
+      <p id="mec-trava"></p>
+    </div>
+    <div class="foto-arred mod"><img src="assets/modulo-900.webp" srcset="assets/modulo-500.webp 500w, assets/modulo-900.webp 900w" sizes="(max-width:520px) 92vw, 488px" alt="Gráfico de 8 fileiras com a indicação repita 13 vezes e a faixa inteira da pulseira chevron" width="900" height="522" loading="lazy"></div>
+    <p class="legenda-foto">Projeto 14 do guia: você conta 8 fileiras e repete 13 vezes. A faixa inteira sai sozinha.</p>
+    <div class="cartao">
+      <b style="font-size:16px">Cada projeto vem em 2 páginas completas:</b>
+      <ul class="lista-anat">
+        <li><span class="n">1</span><span><b>A foto da pulseira no pulso</b>, para ver onde vai chegar</span></li>
+        <li><span class="n">2</span><span><b>O gráfico do pedacinho que se repete</b>, fileira por fileira, com quantas vezes repetir e a faixa inteira</span></li>
+        <li><span class="n">3</span><span><b>Quantas miçanguinhas de cada cor</b>, em gramas, para não faltar nem sobrar</span></li>
+        <li><span class="n">4</span><span><b>As medidas e os materiais</b>, até quantos metros de linha</span></li>
+        <li><span class="n">5</span><span><b>8 passos com foto</b>, da montagem do tear ao fecho</span></li>
+      </ul>
+    </div>
+    <div class="destaque-caixa" id="mec-aprender"></div>
+    <div class="acao"><button class="btn" data-ir="proxima">ENTENDI, E O CUSTO?</button></div>
+  </section>
+
+  <!-- CUSTO DO MATERIAL (números reais, ver README) -->
+  <section class="tela" data-t="info">
+    <span class="passo">Antes do resultado</span>
+    <h2>O material é caro?</h2>
+    <span class="grande-nao">Também NÃO.</span>
+    <div class="txt"><p>Um bracelete de tear usa cerca de <b>1.900 miçanguinhas, uns 10 g</b>. Com a miçanguinha cilíndrica comum (a de tubinho), o material inteiro (miçanguinha, linha, ponteiras e fecho) sai <b>por volta de R$ 12</b>. <span id="custo-orc"></span></p></div>
+    <div class="conta">
+      <div class="lado custo" style="grid-column:1/-1"><span class="rot">Material de 1 bracelete</span><div class="val">≈ R$ 12<small>miçanguinha, linha, ponteiras e fecho</small></div></div>
+    </div>
+    <div class="cartao">
+      <b style="font-size:16px">De onde sai o R$ 12</b>
+      <ul class="contas">
+        <li><span>Miçanguinha cilíndrica, uns 10 a 13 g</span><b>R$ 7,50 a 9</b></li>
+        <li><span>2 ponteiras de pressão</span><b>R$ 1,20</b></li>
+        <li><span>Linha para tear, uns 20 m</span><b>R$ 2</b></li>
+        <li><span>Fecho, argolas e correntinha</span><b>R$ 0,60</b></li>
+        <li class="tot"><span>Total por pulseira</span><b>≈ R$ 12</b></li>
+      </ul>
+      <p style="font-size:14.5px;margin-top:12px;color:var(--cinza)"><b style="color:var(--tinta)">E a japonesa original, mais cara?</b> É a que aparece como Miyuki Delica nas lojas: o tubo de 10 g (2.000 miçanguinhas) sai de R$ 37 a R$ 49. Com ela, o material fica perto de R$ 45 por bracelete, e a conta ainda fecha. Os gráficos servem para as duas.</p>
+      <div class="materiais">
+        <figure><img src="assets/provas-sm/material-01.webp" alt="Kit de miçanguinha cilíndrica com 8 cores e 80 g por R$ 56,86" width="340" height="572" loading="lazy"><figcaption>Miçanguinha cilíndrica comum: 80 g em 8 cores por R$ 56,86</figcaption></figure>
+        <figure><img src="assets/provas-sm/material-02.webp" alt="Tubo de miçanguinha japonesa original com 10 g por R$ 49,10" width="340" height="572" loading="lazy"><figcaption>Japonesa original (Delica), mais cara: 10 g por R$ 49,10</figcaption></figure>
+      </div>
+      <p style="font-size:14.5px;margin-top:12px;color:var(--cinza)"><b style="color:var(--tinta)">E o tear?</b> É compra de uma vez só e serve para todas as pulseiras: um tear simples de MDF sai a partir de uns R$ 15 no Mercado Livre. Ou você monta o seu em casa com o bônus <b style="color:var(--tinta)">Monte seu Tear em Casa</b>, que vai junto com o guia.</p>
+    </div>
+    <p class="nota">Preços reais de material no Mercado Livre, novembro de 2026.</p>
+    <div class="acao"><button class="btn" data-ir="proxima">E QUANTO VALE UMA DESSAS?</button></div>
+  </section>
+
+  <!-- VALOR DE VENDA (prints reais do Mercado Livre, ver README) -->
+  <section class="tela" data-t="info">
+    <span class="passo">Antes do resultado</span>
+    <h2>Alguém paga por pulseira de miçanga?</h2>
+    <span class="grande-nao">Por essa, SIM.</span>
+    <p class="txt" style="font-size:16px;text-align:center">Por pulseirinha de elástico, ninguém paga mesmo. Mas isso aqui é <b>bracelete de tear: umas 1.900 miçanguinhas colocadas uma a uma</b>, de 3 a 6 horas de trabalho. Quem vê o trabalho paga. <b>Esses são os valores reais</b> em que braceletes assim estão sendo vendidos hoje:</p>
+    <div class="trilho" id="provas">
+      <figure><img src="assets/provas-sm/venda-01.webp" alt="Bracelete de tear por R$ 240 com 3 vendidos" width="340" height="572" loading="lazy"></figure>
+      <figure><img src="assets/provas-sm/venda-02.webp" alt="Bracelete de tear por R$ 100 com mais de 25 vendidos" width="340" height="572" loading="lazy"></figure>
+      <figure><img src="assets/provas-sm/venda-03.webp" alt="Pulseira bracelete preta e dourada por R$ 89" width="340" height="572" loading="lazy"></figure>
+      <figure><img src="assets/provas-sm/venda-04.webp" alt="Pulseira bracelete largo por R$ 119" width="340" height="572" loading="lazy"></figure>
+      <figure><img src="assets/provas-sm/venda-05.webp" alt="Pulseira bracelete de miçanga de 5 cm por R$ 59,90 com mais de 50 vendidos" width="340" height="572" loading="lazy"></figure>
+      <figure><img src="assets/provas-sm/venda-06.webp" alt="Pulseira trabalhada no tear dourada por R$ 99" width="340" height="572" loading="lazy"></figure>
+      <figure><img src="assets/provas-sm/venda-07.webp" alt="Bracelete de tear por R$ 124" width="340" height="572" loading="lazy"></figure>
+      <figure><img src="assets/provas-sm/venda-08.webp" alt="Bracelete de tear rosa por R$ 240" width="340" height="572" loading="lazy"></figure>
+    </div>
+    <div class="conta">
+      <div class="lado custo"><span class="rot">Você gasta</span><div class="val">R$ 12<small>por pulseira</small></div></div>
+      <span class="seta">→</span>
+      <div class="lado venda"><span class="rot">Bracelete de tear</span><div class="val">R$ 60<small>a R$ 240 cada</small></div></div>
+    </div>
+    <div class="destaque-caixa coral"><b>Faz a conta:</b> o material de 1 bracelete de tear sai por volta de R$ 12, e braceletes assim aparecem à venda por R$ 89, R$ 119, R$ 240. A diferença é saber fazer.</div>
+    <p class="nota">Anúncios reais de braceletes de tear no Mercado Livre, novembro de 2026. O preço de venda depende do acabamento, das fotos e da divulgação de cada artesã.</p>
+    <div class="acao"><button class="btn" data-ir="proxima" id="btn-custo">QUERO VER QUEM JÁ ESTÁ FAZENDO</button></div>
+  </section>
+
+  <!-- DEPOIMENTOS: preencher quando chegarem
+       Esta tela fica ESCONDIDA (sai do fluxo) enquanto o array DEPOIMENTOS, no script do fim da página, estiver vazio.
+       Para ligar: pôr os prints em assets/depoimentos/dep-01.webp (560 px de largura) e assets/depoimentos-sm/dep-01.webp
+       (340 px) e preencher o array, por exemplo: var DEPOIMENTOS = ['dep-01', 'dep-02', 'dep-03'];
+       NUNCA usar depoimento de brinco nem inventar. -->
+  <section class="tela" data-t="info" id="tela-deps">
+    <span class="passo">Quem já está fazendo</span>
+    <h2>Algumas alunas que já estão <span class="script cr">fazendo as delas</span></h2>
+    <p class="apoio">Conversas reais de quem recebeu o material e mandou a foto da primeira pulseira.</p>
+    <div class="deps" id="deps">
+      <button class="dep-seta ant" type="button" aria-label="Anterior">‹</button>
+      <div class="dep-janela"><div class="dep-fila"></div></div>
+      <button class="dep-seta prox" type="button" aria-label="Próximo">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="acao"><button class="btn pulsa" data-ir="proxima">VER MEU RESULTADO</button></div>
+  </section>
+
+  <!-- ================= RESULTADO + TSL ================= -->
+  <!-- V3 "Plano personalizado" (27/11), adaptada da TSL no ar dos brincos (funis/micangasdajuh-quiz): vaga confirmada,
+       plano montado com as respostas, o que vem pronto, bônus e o preço. Não repete o que o quiz já mostrou
+       (dom, custo, venda). Backup da TSL anterior: scratchpad/pulseiras-tsl/index-antes-v3.html -->
+  <section class="tela tsl" data-t="tsl" id="tsl">
+
+    <p class="vaga"><span class="vaga-ico">✓</span>SUA VAGA ESTÁ <span class="mk vd">CONFIRMADA</span> E O SEU <span class="mk am">PLANO ESTÁ PRONTO</span></p>
+    <p class="vaga-sub"><span data-x="Nome-virgula"></span>montamos o caminho até a sua <span class="mk vm">primeira pulseira <span data-x="desenho-curto">de chevron</span></span> com as suas respostas.</p>
+
+    <h2 class="tit">O seu plano, <span class="script cr">passo a passo</span></h2>
+    <div class="plano-dias">
+      <ul class="tempo">
+        <li><span class="ti">📩</span><div><b>Hoje</b>O acesso chega no seu e-mail e você já abre o projeto <span data-x="desenho">Chevron Preto e Ouro</span>: a foto no pulso, o gráfico, cada cor contada e os materiais.</div></li>
+        <li><span class="ti">🛒</span><div><b>Dia 1</b><span data-x="dia1">Você compra só o que aquele projeto pede</span>, dentro do orçamento que você escolheu (<span data-x="orc">até R$ 20</span>). Cada cor já vem contada, em gramas.</div></li>
+        <li><span class="ti">🧵</span><div><b>Primeiras sessões</b>Você conta o pedacinho de umas 10 fileiras, repete, segue os 8 passos com foto, e a primeira pulseira sai <span data-x="tempo">em poucos dias</span>.</div></li>
+        <li><span class="ti">⭐</span><div><b>Depois</b>Você vai subindo de nível nos outros 99 projetos e chega no que você quer: <span data-x="obj">usar uma pulseira que ninguém tem</span>.</div></li>
+      </ul>
+    </div>
+
+    <h2 class="tit">Tudo o que esse plano precisa <span class="script cr">já está pronto</span></h2>
+    <ul class="check">
+      <li><span><b>100 projetos</b>: 44 fáceis, 32 médios e 24 avançados</span></li>
+      <li><span>Em cada um, 2 páginas: <b>foto no pulso, gráfico fileira por fileira, cada cor contada, materiais e 8 passos com foto</b></span></li>
+      <li><span>Losango, chevron, oncinha, olho grego, greca, floral, degradê, mandala, xadrez e muito mais</span></li>
+      <li><span>Em A4, para <b>imprimir ou seguir pelo celular</b></span></li>
+      <li><span><b>Acesso na hora</b>, para sempre</span></li>
+    </ul>
+    <div class="trilho amostras" id="amostras">
+      <figure><img src="assets/amostras-sm/p014-p1.webp" alt="Página 1 do projeto Pulseira Chevron Preto e Ouro" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p014-p2.webp" alt="Página 2 do projeto Pulseira Chevron Preto e Ouro, com os 8 passos" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p036-p1.webp" alt="Página do projeto Pulseira Oncinha Dourada" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p033-p1.webp" alt="Página do projeto Pulseira Olho Grego Dourado" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p002-p1.webp" alt="Página do projeto Pulseira Losango Noite e Ouro" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p024-p1.webp" alt="Página do projeto Pulseira Greca Marinho e Ouro" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p042-p1.webp" alt="Página do projeto Pulseira Floral Déco Noite" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p046-p1.webp" alt="Página do projeto Pulseira Degradê Chuva de Ouro" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p089-p1.webp" alt="Página do projeto Pulseira Mandala Dourada" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p059-p1.webp" alt="Página do projeto Pulseira Xadrez Escocês Vermelho" width="320" height="452" loading="lazy"></figure>
+      <figure><img src="assets/amostras-sm/p001-p1.webp" alt="Página do projeto Pulseira Losango Turquesa" width="320" height="452" loading="lazy"></figure>
+    </div>
+
+    <!-- bônus
+         ATENÇÃO: os 5 bônus abaixo AINDA NÃO EXISTEM. "Monte seu Tear em Casa" foi decidido pelo Heitor em 24/11 (precisa ser produzido);
+         os outros 4 são PROPOSTA (adaptados dos bônus dos brincos). Produzir ou trocar antes de subir.
+         O mesmo vale para a tela "Não tem tear? Sem problema" do quiz. -->
+    <h2 class="tit">🎁 E junto com o guia, <span class="script cr">vão 5 bônus</span></h2>
+    <div class="bn-lista">
+      <div class="bn"><span class="bi">🧵</span><b>Monte seu Tear em Casa</b><s>R$ 47</s></div>
+      <div class="bn"><span class="bi">🛒</span><b>Lista de Compras da Iniciante</b><s>R$ 29</s></div>
+      <div class="bn"><span class="bi">🎨</span><b>Tabela de Cores da Miçanguinha</b><s>R$ 37</s></div>
+      <div class="bn"><span class="bi">✏️</span><b>Grades em Branco para Criar as Suas</b><s>R$ 27</s></div>
+      <div class="bn"><span class="bi">💰</span><b>Como Precificar e Vender</b><s>R$ 57</s></div>
+    </div>
+    <div class="bn-total">Valor dos bônus: <s>R$ 197</s> · <b>hoje vão junto, de graça</b></div>
+
+    <h2 class="tit" id="oferta">Libere o seu plano <span class="script cr">enquanto a vaga está reservada</span></h2>
+    <div class="planos">
+      <div class="plano top">
+        <span class="fita">Recomendado para o seu perfil</span>
+        <div class="plano-nome">Coleção Completa</div>
+        <div class="de"><s>R$ 99,90</s><span class="eco">Economize R$ 82</span></div>
+        <div class="preco"><small>R$</small>17,90</div>
+        <p class="obs">Os 100 projetos + os 5 bônus</p>
+        <div class="timer">⏱ Vaga reservada por <b class="relogio">13:27</b></div>
+        <ul>
+          <li>Os 100 projetos completos (200 páginas)</li>
+          <li class="bn">Monte seu Tear em Casa</li>
+          <li class="bn">Lista de Compras da Iniciante (o seu Dia 1)</li>
+          <li class="bn">+ 3 bônus (R$ 197 no total)</li>
+        </ul>
+        <a href="#TROCAR-CHECKOUT" data-checkout="CHECKOUT" class="btn pulsa">LIBERAR MEU PLANO COMPLETO</a>
+        <div class="selos-pg"><span>🔒 Compra segura</span><span>🛡️ 7 dias de garantia</span><span>⚡ Entrega imediata</span></div>
+      </div>
+    </div>
+
+    <div class="garantia">
+      <div class="selo"><div><b>7</b><span>dias</span></div></div>
+      <div><h3>Siga o plano sem risco</h3><p>Se em 7 dias achar que não era para você, devolvemos cada centavo. Sem perguntas.</p></div>
+    </div>
+
+    <h2 class="tit">Perguntas frequentes</h2>
+    <details><summary>Preciso de tear?</summary><p>Precisa de um tear simples de miçanga, e você não precisa comprar: o bônus <b>Monte seu Tear em Casa</b> ensina a montar o seu do zero, com caixa de sapato ou com madeira e prego. Se preferir comprar, um de MDF sai a partir de uns R$ 15. Cada projeto diz quantos fios esticar.</p></details>
+    <details><summary>Qual miçanga eu uso? Serve a jablonex nº 9?</summary><p>O guia é feito para a miçanguinha cilíndrica fininha (a de tubinho, todas do mesmo tamanho), que deixa a faixa retinha. A jablonex nº 9 é redonda e um pouco maior: o gráfico até serve, mas a pulseira fica maior e menos certinha.</p></details>
+    <details><summary>Como eu finalizo? E o fecho?</summary><p>O passo 7 mostra o arremate (cada fio costurado de volta e cortado) e o passo 8 mostra o fecho: cola na ponteira, encaixe a ponta, aperte com o alicate e prenda o fecho lagosta e a correntinha.</p></details>
+    <details><summary>Como recebo?</summary><p>É digital. O acesso chega no seu e-mail em uns 2 minutos depois do pagamento, e não expira.</p></details>
+    <details><summary>Preciso de impressora?</summary><p>Não. Dá para seguir pelo celular, ampliando o gráfico com os dedos.</p></details>
+    <details><summary>Posso vender as pulseiras que eu fizer?</summary><p>Pode. As peças são suas. Só não pode revender os arquivos.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o dinheiro de volta, sem explicar o motivo.</p></details>
+
+    <div class="preco-curto">
+      <div class="de2">Seu plano completo: de <s>R$ 99,90</s> por</div>
+      <div class="por"><small>R$</small>17,90</div>
+      <a href="#TROCAR-CHECKOUT" data-checkout="CHECKOUT" class="btn pulsa" style="margin-top:12px">LIBERAR MEU PLANO</a>
+    </div>
+
+    <footer>
+      <b>Guia de Gráficos · Pulseiras de Miçanga</b><br>
+      Material digital de uso pessoal. A reprodução ou revenda dos arquivos não é autorizada.
+    </footer>
+  </section>
+</main>
+
+<button class="descer" id="descer" type="button" aria-label="Rolar para baixo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+
+
+<script>
+(function () {
+  // ====== DEPOIMENTOS: preencher quando chegarem (nomes dos arquivos em assets/depoimentos-sm/, sem .webp) ======
+  // Vazio = a tela de depoimentos sai do fluxo. Nunca usar depoimento de brinco nem inventar.
+  var DEPOIMENTOS = [ /* 'dep-01', 'dep-02', 'dep-03' */ ];
+
+  // checkouts vêm do CONFIG do topo
+  document.querySelectorAll('a[data-checkout]').forEach(function (a) {
+    a.href = window.CONFIG[a.dataset.checkout] || a.href;
+    a.addEventListener('click', function () { window.__indoParaCheckout = true; });
+  });
+
+  // monta os depoimentos ou tira a tela do fluxo
+  var telaDeps = document.getElementById('tela-deps');
+  if (!DEPOIMENTOS.length) {
+    telaDeps.parentNode.removeChild(telaDeps);
+    document.getElementById('btn-custo').textContent = 'VER MEU RESULTADO';
+  } else {
+    var filaDeps = telaDeps.querySelector('.dep-fila');
+    DEPOIMENTOS.forEach(function (d) {
+      var f = document.createElement('figure');
+      f.innerHTML = '<img src="assets/depoimentos-sm/' + d + '.webp" srcset="assets/depoimentos-sm/' + d + '.webp 340w, assets/depoimentos/' + d + '.webp 560w" sizes="(max-width:520px) 330px, 330px" alt="Conversa de aluna mostrando a pulseira que fez" width="340" height="643" loading="lazy">';
+      filaDeps.appendChild(f);
+    });
+  }
+
+  var telas = [].slice.call(document.querySelectorAll('.tela'));
+  var atual = 0, hist = [0], resp = {}, nome = '';
+  var prog = document.getElementById('prog'), voltar = document.getElementById('voltar');
+  var totalQuiz = telas.length - 1;
+
+  function mostrar(i, empilha) {
+    telas[atual].classList.remove('ativa');
+    atual = i; telas[i].classList.add('ativa');
+    if (empilha !== false) hist.push(i);
+    prog.style.width = Math.round(i / totalQuiz * 100) + '%';
+    var t = telas[i].dataset.t;
+    voltar.hidden = (i === 0 || t === 'carrega' || t === 'tsl');
+    if (t === 'tsl') { document.getElementById('topo').style.display = 'none'; montarTSL(); }
+    if (t === 'carrega') carregar();
+    window.scrollTo(0, 0);
+    try { if (window.fbq) fbq('trackCustom', 'QuizEtapa', { etapa: i, tipo: t }); } catch (e) {}
+  }
+  // telas condicionais: data-se="chave:valor1,valor2" só aparece se a resposta bater
+  function vale(tela) {
+    var c = tela.dataset.se; if (!c) return true;
+    var par = c.split(':');
+    return par[1].split(',').indexOf(resp[par[0]]) >= 0;
+  }
+  function proxima() {
+    var i = atual + 1;
+    while (i < telas.length - 1 && !vale(telas[i])) i++;
+    mostrar(i);
+  }
+
+  document.querySelectorAll('[data-ir="proxima"]').forEach(function (b) { b.addEventListener('click', proxima); });
+  voltar.addEventListener('click', function () {
+    if (hist.length > 1) { hist.pop(); mostrar(hist[hist.length - 1], false); }
+  });
+
+  // respostas
+  telas.forEach(function (tela) {
+    if (tela.dataset.t !== 'q') return;
+    tela.querySelectorAll('.op,.op-img').forEach(function (op) {
+      op.addEventListener('click', function () {
+        tela.querySelectorAll('.marcada').forEach(function (m) { m.classList.remove('marcada'); });
+        op.classList.add('marcada');
+        resp[tela.dataset.chave] = op.dataset.v;
+        setTimeout(proxima, 260);
+      });
+    });
+  });
+
+  // nome
+  var campo = document.getElementById('nome');
+  function irNome() { nome = (campo.value || '').trim().split(/\s+/)[0] || ''; if (nome) nome = nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase(); proxima(); }
+  document.getElementById('btn-nome').addEventListener('click', irNome);
+  document.getElementById('pular-nome').addEventListener('click', function () { campo.value = ''; irNome(); });
+  campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') irNome(); });
+
+  // carregando
+  function carregar() {
+    var anel = document.getElementById('anel'), pct = document.getElementById('pct');
+    var itens = document.querySelectorAll('#checklist li'), p = 0;
+    var iv = setInterval(function () {
+      p += 2; if (p > 100) p = 100;
+      anel.style.background = 'conic-gradient(var(--coral) ' + p + '%, #EDE3D8 0)';
+      pct.textContent = p + '%';
+      itens.forEach(function (li, k) { if (p >= (k + 1) * 24) li.classList.add('ok'); });
+      if (p === 100) { clearInterval(iv); setTimeout(function () { preencherInfo(); proxima(); }, 600); }
+    }, 70);
+  }
+
+  // textos que mudam conforme a resposta
+  var TRAVA = {
+    dom: 'Você disse que <b>não tem paciência</b>, que é dom. Não é: quem segue o gráfico não está desenhando, está contando. E dá para começar por uma das 44 fáceis, todas de 2 ou 3 cores.',
+    barata: 'Você disse que <b>miçanga é coisa barata, ninguém paga</b>. Por pulseirinha de elástico, não pagam mesmo. Bracelete de tear é outra coisa: são umas 1.900 miçanguinhas colocadas uma a uma, e quem vê o trabalho paga. Daqui a pouco você vê por quanto estão vendendo.',
+    material: 'Você disse que <b>o material é caro e não acha na sua cidade</b>. Cada gráfico diz quantas miçanguinhas de cada cor comprar, em gramas, para você pedir pela internet sem faltar nem sobrar. E na próxima tela você vê quanto custa de verdade.',
+    vendo: 'Você disse que <b>só aprende vendo</b>, que o gráfico sozinho não entende. Por isso cada projeto traz 8 passos com foto, do tear montado ao fecho, e o gráfico tem o número de cada fileira. Você não precisa adivinhar onde vai cada cor.',
+    pinterest: 'Você disse que <b>acha de graça no Pinterest</b>. No Pinterest tem a foto. Aqui tem a conta: o gráfico fileira por fileira e quantas miçanguinhas de cada cor comprar.'
+  };
+  var APRENDER = {
+    folha: '📄 Você aprende melhor <b>no seu ritmo, com o desenho na frente</b>. É exatamente o formato do guia: o gráfico e os passos ficam parados ali, esperando você.',
+    video: '📱 Você gosta de aprender vendo. Aqui <b>cada passo vem em foto</b>, da montagem do tear ao fecho, e fica parado na página no seu ritmo, sem precisar ficar pausando nada.',
+    aovivo: '👩‍🏫 Você gosta de ver alguém fazendo. Aqui <b>os 8 passos vêm em foto, um a um</b>, e o gráfico mostra onde vai cada miçanga. É como ter alguém do seu lado apontando a próxima.'
+  };
+  var ORC = {
+    '20': 'Com o seu orçamento de até R$ 20 você já compra o material da primeira pulseira.',
+    '50': 'Com o seu orçamento você já compra material para mais de uma pulseira.',
+    '100': 'Com o seu orçamento você já monta um estoque de cores para várias pulseiras.',
+    'mais': 'Com o seu orçamento você já começa com um estoque de cores para fazer muitos projetos do guia.'
+  };
+  function preencherInfo() {
+    document.getElementById('mec-intro').innerHTML = (nome ? nome + ', p' : 'P') + 'ulseira de tear <b>não se desenha. Se conta.</b>';
+    document.getElementById('mec-trava').innerHTML = TRAVA[resp.trava] || TRAVA.dom;
+    document.getElementById('mec-aprender').innerHTML = APRENDER[resp.aprender] || APRENDER.folha;
+    document.getElementById('custo-orc').textContent = ORC[resp.orcamento] || '';
+  }
+
+  // desenho escolhido -> projeto real do guia (projetos.json)
+  var DESENHO = {
+    chevron: ['Chevron Preto e Ouro', 'chevron', 'projeto 14, nível fácil, cerca de 5 h'],
+    onca: ['Oncinha Dourada', 'onca', 'projeto 36, nível avançado, cerca de 5 h'],
+    olho: ['Olho Grego Dourado', 'olho', 'projeto 33, nível avançado, cerca de 5 h'],
+    losango: ['Losango Vinho', 'losango', 'projeto 7, nível médio, cerca de 5 h'],
+    greca: ['Greca Vinho', 'greca', 'projeto 27, nível fácil, cerca de 4 h'],
+    floral: ['Floral Déco Noite', 'floral', 'projeto 42, nível fácil, cerca de 3 h']
+  };
+  // textos do plano (TSL V3)
+  var CURTO = { chevron: 'de chevron', onca: 'de oncinha', olho: 'de olho grego', losango: 'de losango', greca: 'geométrica', floral: 'floral' };
+  var ORC_TXT = { '20': 'até R$ 20', '50': 'de R$ 20 a R$ 50', '100': 'de R$ 50 a R$ 100', 'mais': 'mais de R$ 100' };
+  var TEMPO_TXT = { muito: 'ainda esta semana', medio: 'em poucos dias', pouco: 'em 1 ou 2 semanas, só à noite' };
+  var OBJ_TXT = { usar: 'usar uma pulseira que ninguém tem', presentear: 'presentear quem você ama', vender: 'vender e ter uma renda extra', relaxar: 'ter um tempo só seu, com a cabeça desligada' };
+
+  function montarTSL() {
+    var d = DESENHO[resp.desenho] || DESENHO.chevron;
+    var semTear = resp.tear === 'nao' || resp.tear === 'naosei';
+    var V = {
+      'Nome-virgula': nome ? nome + ', ' : '',
+      'desenho': d[0],
+      'desenho-curto': CURTO[resp.desenho] || CURTO.chevron,
+      'dia1': semTear ? 'Você monta o seu tear com o bônus Monte seu Tear em Casa e compra só o que aquele projeto pede' : 'Você compra só o que aquele projeto pede',
+      'orc': ORC_TXT[resp.orcamento] || ORC_TXT['20'],
+      'tempo': TEMPO_TXT[resp.tempo] || TEMPO_TXT.medio,
+      'obj': OBJ_TXT[resp.objetivo] || OBJ_TXT.usar
+    };
+    document.querySelectorAll('#tsl [data-x]').forEach(function (el) { var v = V[el.getAttribute('data-x')]; if (v != null) el.textContent = v; });
+    relogio();
+  }
+
+  // relogio
+  var relogioOn = false;
+  function relogio() {
+    if (relogioOn) return; relogioOn = true;
+    var s = 13 * 60 + 27, els = document.querySelectorAll('.relogio');
+    setInterval(function () {
+      if (s > 0) s--;
+      var t = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      els.forEach(function (el) { el.textContent = t; });
+    }, 1000);
+  }
+
+  // seta "role para baixo": aparece enquanto ainda tem página abaixo, some no fim
+  var seta = document.getElementById('descer');
+  function setaDescer() {
+    var falta = document.documentElement.scrollHeight - scrollY - innerHeight;
+    var t = telas[atual].dataset.t;
+    seta.classList.toggle('on', falta > 140 && t !== 'carrega');
+  }
+  seta.addEventListener('click', function () { scrollBy({ top: innerHeight * 0.7, behavior: 'smooth' }); });
+  addEventListener('scroll', setaDescer, { passive: true });
+  addEventListener('resize', setaDescer);
+  document.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', setaDescer); });
+  setInterval(setaDescer, 800);
+
+  // trilhos que deslizam sozinhos e continuam arrastaveis
+  function deslizar(id) {
+    var t = document.getElementById(id); if (!t) return;
+    [].slice.call(t.children).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); t.appendChild(c); });
+    var segura = false, acc = 0, x0 = 0, s0 = 0;
+    t.addEventListener('pointerdown', function (e) { segura = true; x0 = e.clientX; s0 = t.scrollLeft; });
+    t.addEventListener('pointermove', function (e) { if (segura && e.pointerType === 'mouse') t.scrollLeft = s0 - (e.clientX - x0); });
+    window.addEventListener('pointerup', function () { segura = false; });
+    t.addEventListener('touchstart', function () { segura = true; }, { passive: true });
+    t.addEventListener('touchend', function () { segura = false; });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    (function q() {
+      if (!segura && t.offsetParent) {
+        acc += .5; var n = Math.floor(acc); acc -= n; t.scrollLeft += n;
+        if (t.scrollLeft >= t.scrollWidth / 2) t.scrollLeft -= t.scrollWidth / 2;
+      }
+      requestAnimationFrame(q);
+    })();
+  }
+  deslizar('provas'); deslizar('amostras');
+
+  // depoimentos: um por vez, 4,2 s cada (só quando houver)
+  if (DEPOIMENTOS.length) (function () {
+    var fila = document.querySelector('.dep-fila'), n = fila.children.length, i = 0, dots = document.getElementById('dots');
+    for (var k = 0; k < n; k++) dots.appendChild(document.createElement('i'));
+    function ir(j) { i = (j + n) % n; fila.style.transform = 'translateX(' + (-i * 100) + '%)'; [].forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); }); }
+    document.querySelector('.dep-seta.ant').onclick = function () { ir(i - 1); reinicia(); };
+    document.querySelector('.dep-seta.prox').onclick = function () { ir(i + 1); reinicia(); };
+    var tx = 0; fila.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    fila.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) { ir(dx < 0 ? i + 1 : i - 1); reinicia(); } });
+    var iv; function reinicia() { clearInterval(iv); iv = setInterval(function () { if (fila.offsetParent) ir(i + 1); }, 4200); }
+    ir(0); reinicia();
+  })();
+})();
+</script>
+</body>
+</html>
