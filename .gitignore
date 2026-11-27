@@ -4,3 +4,6 @@ servidor.log
 _*.png
 _conferencia/
 _fontes/
+
+.vercel
+.env*
