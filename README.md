@@ -3,7 +3,7 @@
 É uma cópia da estrutura do quiz de Brincos de Miçanga (`funis/micangasdajuh-quiz`), montada em 24/11/2026. Mantém as mesmas telas, o mesmo CSS e o mesmo JS. As cores puxam para o rosa antigo do entregável (#B07085), junto com o petróleo e o dourado.
 
 - **Local:** `node servidor.cjs` → http://localhost:4182
-- **Deploy:** ainda não foi publicado na Vercel. Também não tem repo nem commit.
+- **Deploy:** repo `heitorcarfran2004/pulseirasdemicangas` (público) → projeto Vercel `pulseirasdemicangas` → https://pulseirasdemicangas.vercel.app (27/11). Subir com `node scripts/publicar-site.cjs funis/pulseiras-quiz "msg"`.
 
 ## Telas (na ordem)
 
