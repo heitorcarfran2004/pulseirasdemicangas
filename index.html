@@ -35,8 +35,8 @@
 <script>
   // ====== CONFIG: tudo que precisa trocar antes de subir ======
   window.CONFIG = {
-    CHECKOUT: 'https://pay.cakto.com.br/354v79n', // plano único R$ 17,90 (Cakto, produto 10887131, oferta 354v79n, 28/11)
-    PROMO_URL: '#TROCAR-PROMO'                // back redirect (página /promo, ainda não existe); a oferta R$ 8,90 da Cakto já existe: https://pay.cakto.com.br/uy3p3jd. Enquanto começar com "#", fica desligado
+    CHECKOUT: '#TROCAR-CHECKOUT',             // plano único R$ 17,90 (link Wiapy; 28/11 voltou da Cakto para a Wiapy)
+    PROMO_URL: '#TROCAR-PROMO'                // back redirect (página /promo, ainda não existe); Enquanto começar com "#", fica desligado
   };
   window.__indoParaCheckout = false;
   (function () {
@@ -705,7 +705,7 @@
           <li class="bn">Lista de Compras da Iniciante (o seu Dia 1)</li>
           <li class="bn">+ 3 bônus (R$ 197 no total)</li>
         </ul>
-        <a href="https://pay.cakto.com.br/354v79n" data-checkout="CHECKOUT" class="btn pulsa">LIBERAR MEU PLANO COMPLETO</a>
+        <a href="#TROCAR-CHECKOUT" data-checkout="CHECKOUT" class="btn pulsa">LIBERAR MEU PLANO COMPLETO</a>
         <div class="selos-pg"><span>🔒 Compra segura</span><span>🛡️ 7 dias de garantia</span><span>⚡ Entrega imediata</span></div>
       </div>
     </div>
@@ -727,7 +727,7 @@
     <div class="preco-curto">
       <div class="de2">Seu plano completo: de <s>R$ 99,90</s> por</div>
       <div class="por"><small>R$</small>17,90</div>
-      <a href="https://pay.cakto.com.br/354v79n" data-checkout="CHECKOUT" class="btn pulsa" style="margin-top:12px">LIBERAR MEU PLANO</a>
+      <a href="#TROCAR-CHECKOUT" data-checkout="CHECKOUT" class="btn pulsa" style="margin-top:12px">LIBERAR MEU PLANO</a>
     </div>
 
     <footer>
