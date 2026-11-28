@@ -741,6 +741,53 @@
 
 
 <script>
+/* Rastreio do funil (26/11): manda cada tela, resposta, secao da TSL e clique no checkout para o Supabase
+   (tabela quiz_eventos, quiz = 'pulseiras'; 28/11, copiado do quiz dos brincos). O painel le so os agregados (funcao painel_micanga).
+   Nao guarda nome, e-mail nem nada pessoal. Nunca trava o quiz: tudo em try/catch, envio em segundo plano. */
+(function () {
+  var URL = 'https://pdsnjmdgvwfomuvbjtiw.supabase.co/rest/v1/quiz_eventos';
+  var KEY = 'sb_publishable_7-wFMFY5icwU7XqLuCvrNw_XiXVTbzn';
+  function gerar() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  var sid; try { sid = sessionStorage.getItem('qz_sid') || gerar(); sessionStorage.setItem('qz_sid', sid); } catch (e) { sid = gerar(); }
+  var q = new URLSearchParams(location.search);
+  var base = {
+    quiz: 'pulseiras', sid: sid, variante: (q.get('v') || 'v1').slice(0, 20),
+    dispositivo: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'celular' : 'computador',
+    utm_source: q.get('utm_source'), utm_medium: q.get('utm_medium'), utm_campaign: q.get('utm_campaign'),
+    utm_content: q.get('utm_content'), utm_term: q.get('utm_term')
+  };
+  function corta(v, n) { return v == null ? null : String(v).slice(0, n); }
+  function enviar(ev) {
+    try {
+      var o = {}; for (var k in base) o[k] = corta(base[k], k.indexOf('utm') === 0 ? 300 : 40);
+      o.tipo = ev.tipo; o.etapa = corta(ev.etapa, 60); o.ordem = ev.ordem; o.resposta = corta(ev.resposta, 300);
+      o.ms = ev.ms == null ? null : Math.min(Math.round(ev.ms), 2000000000);
+      fetch(URL, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(o) }).catch(function () {});
+    } catch (e) {}
+  }
+  var atual = { ordem: 0, etapa: 'abertura', desde: Date.now() }, saiuDe = -1, tslDesde = 0;
+  enviar({ tipo: 'inicio', etapa: 'abertura', ordem: 0, resposta: document.referrer || '' });
+  window.__rastro = {
+    tela: function (ordem, etapa) {
+      if (ordem === atual.ordem) return;
+      var gasto = Date.now() - atual.desde;
+      atual = { ordem: ordem, etapa: etapa, desde: Date.now() };
+      if (etapa === 'resultado' && !tslDesde) tslDesde = Date.now();
+      enviar({ tipo: 'etapa', etapa: etapa, ordem: ordem, ms: gasto });
+    },
+    resposta: function (chave, valor) { enviar({ tipo: 'resposta', etapa: chave, ordem: atual.ordem, resposta: valor, ms: Date.now() - atual.desde }); },
+    secao: function (nome) { enviar({ tipo: 'secao', etapa: 'resultado', ordem: 99, resposta: nome, ms: tslDesde ? Date.now() - tslDesde : null }); },
+    checkout: function (plano) { enviar({ tipo: 'checkout', etapa: atual.etapa, ordem: atual.ordem, resposta: plano, ms: tslDesde ? Date.now() - tslDesde : null }); }
+  };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden' && saiuDe !== atual.ordem) {
+      saiuDe = atual.ordem;
+      enviar({ tipo: 'saida', etapa: atual.etapa, ordem: atual.ordem, ms: Date.now() - atual.desde });
+    }
+  });
+})();
+</script>
+<script>
 (function () {
   // ====== DEPOIMENTOS: preencher quando chegarem (nomes dos arquivos em assets/depoimentos-sm/, sem .webp) ======
   // Vazio = a tela de depoimentos sai do fluxo. Nunca usar depoimento de brinco nem inventar.
@@ -752,7 +799,7 @@
     // repassa as UTMs / parâmetros do anúncio para o checkout (rastreio da venda)
     if (base.charAt(0) !== '#' && location.search) base += (base.indexOf('?') > 0 ? '&' : '?') + location.search.slice(1);
     a.href = base;
-    a.addEventListener('click', function () { window.__indoParaCheckout = true; });
+    a.addEventListener('click', function () { window.__indoParaCheckout = true; try { if (window.__rastro) window.__rastro.checkout('completo'); } catch (e) {} });
   });
 
   // monta os depoimentos ou tira a tela do fluxo
@@ -773,6 +820,16 @@
   var atual = 0, hist = [0], resp = {}, nome = '';
   var prog = document.getElementById('prog'), voltar = document.getElementById('voltar');
   var totalQuiz = telas.length - 1;
+  function rastro(f) { try { if (window.__rastro) f(window.__rastro); } catch (e) {} }
+  var nInfo = 0;
+  var ETAPA = telas.map(function (t) {
+    var tp = t.dataset.t;
+    if (tp === 'intro') return 'abertura';
+    if (tp === 'tsl') return 'resultado';
+    if (tp === 'q') return t.dataset.chave;
+    if (tp === 'info') return t.dataset.se ? 'info-tear' : t.id === 'tela-deps' ? 'depoimentos' : 'info' + (++nInfo);
+    return tp;
+  });
 
   function mostrar(i, empilha) {
     telas[atual].classList.remove('ativa');
@@ -785,6 +842,7 @@
     if (t === 'carrega') carregar();
     window.scrollTo(0, 0);
     try { if (window.fbq) fbq('trackCustom', 'QuizEtapa', { etapa: i, tipo: t }); } catch (e) {}
+    rastro(function (r) { r.tela(i, ETAPA[i] || ('tela' + i)); });
   }
   // telas condicionais: data-se="chave:valor1,valor2" só aparece se a resposta bater
   function vale(tela) {
@@ -811,6 +869,7 @@
         tela.querySelectorAll('.marcada').forEach(function (m) { m.classList.remove('marcada'); });
         op.classList.add('marcada');
         resp[tela.dataset.chave] = op.dataset.v;
+        rastro(function (r) { r.resposta(tela.dataset.chave, op.dataset.v); });
         setTimeout(proxima, 260);
       });
     });
@@ -818,7 +877,7 @@
 
   // nome
   var campo = document.getElementById('nome');
-  function irNome() { nome = (campo.value || '').trim().split(/\s+/)[0] || ''; if (nome) nome = nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase(); proxima(); }
+  function irNome() { nome = (campo.value || '').trim().split(/\s+/)[0] || ''; if (nome) nome = nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase(); rastro(function (r) { r.resposta('nome', nome ? 'preencheu' : 'pulou'); }); proxima(); }
   document.getElementById('btn-nome').addEventListener('click', irNome);
   document.getElementById('pular-nome').addEventListener('click', function () { campo.value = ''; irNome(); });
   campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') irNome(); });
@@ -917,6 +976,24 @@
   addEventListener('resize', setaDescer);
   document.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', setaDescer); });
   setInterval(setaDescer, 800);
+
+  // ate onde a pessoa rola na TSL: cada bloco que aparece na tela vira um evento (uma vez por bloco)
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var blocos = [['.tsl .vaga', 'vaga'], ['.plano-dias', 'plano'], ['.tsl .check', 'recebe'], ['#amostras', 'amostras'], ['.bn-lista', 'bonus'],
+      ['.planos', 'oferta'], ['.garantia', 'garantia'], ['.tsl details', 'faq'], ['.preco-curto', 'preco2'], ['.tsl footer', 'fim']];
+    var visto = {};
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var nome = e.target.getAttribute('data-bloco');
+        if (e.isIntersecting && !visto[nome] && document.getElementById('tsl').classList.contains('ativa')) {
+          visto[nome] = 1; obs.unobserve(e.target);
+          rastro(function (r) { r.secao(nome); });
+        }
+      });
+    }, { threshold: 0.35 });
+    blocos.forEach(function (b) { var el = document.querySelector(b[0]); if (el) { el.setAttribute('data-bloco', b[1]); obs.observe(el); } });
+  })();
 
   // trilhos que deslizam sozinhos e continuam arrastaveis
   function deslizar(id) {
