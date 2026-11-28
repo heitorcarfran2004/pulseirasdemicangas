@@ -216,8 +216,7 @@ window.PAINEL = { url: "https://pdsnjmdgvwfomuvbjtiw.supabase.co/rest/v1/rpc/pai
 
     var pl = d.planos || {};
     $('planos').innerHTML = '<tr><th>Plano</th><th class="num">Pessoas</th></tr>' +
-      '<tr><td>Completa · R$ 27,90</td><td class="num">' + fmt(pl.completo || 0) + '</td></tr>' +
-      '<tr><td>Essencial · R$ 17,90</td><td class="num">' + fmt(pl.essencial || 0) + '</td></tr>';
+      '<tr><td>Plano único · R$ 27,00</td><td class="num">' + fmt(pl.completo || 0) + '</td></tr>';
     $('dias').innerHTML = '<tr><th>Dia</th><th class="num">Abriram</th><th class="num">TSL</th><th class="num">Checkout</th></tr>' + (d.dias || []).map(function (x) {
       return '<tr><td>' + x.dia.split('-').reverse().slice(0, 2).join('/') + '</td><td class="num">' + fmt(x.abriram) + '</td><td class="num">' + fmt(x.resultado) + '</td><td class="num">' + fmt(x.checkout) + '</td></tr>';
     }).join('');
