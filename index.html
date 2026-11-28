@@ -36,20 +36,39 @@
   // ====== CONFIG: tudo que precisa trocar antes de subir ======
   window.CONFIG = {
     CHECKOUT: 'https://pay.wiapy.com/yn4UYFEZDXHB', // plano único R$ 27,00 (Wiapy, produto 6b03cff0 (ex-Vovocão, e-mail ja verificado), bumps iguais aos dos brincos; 28/11)
-    PROMO_URL: 'https://pay.wiapy.com/NIVqGB4fA' // back redirect direto pro checkout da oferta de R$ 11,90 (mesmo produto 6b03cff0; 28/11). Começando com "#" desliga
+    PROMO_URL: '/promo' // back redirect: página de desconto "Turma de Fim de Ano" (promo.html), que leva à oferta de R$ 11,90 (NIVqGB4fA). Começando com "#" desliga
+  };
+  // Back redirect: SÓ para quem sai da TSL pelo botão voltar.
+  // Nunca para quem clicou em comprar o de R$ 27 (marca na aba: sessionStorage 'pq_checkout'),
+  // nem para quem voltou do checkout (navegação "voltar" ou página restaurada do cache).
+  window.__marcarCheckout = function () {
+    window.__indoParaCheckout = true;
+    try { sessionStorage.setItem('pq_checkout', '1'); } catch (e) {}
+  };
+  window.__foiCheckout = function () {
+    if (window.__indoParaCheckout) return true;
+    try { return sessionStorage.getItem('pq_checkout') === '1'; } catch (e) { return false; }
   };
   window.__indoParaCheckout = false;
   (function () {
     var url = window.CONFIG.PROMO_URL;
     if (!url || url.charAt(0) === '#') return;
+    if (window.__foiCheckout()) return;                       // já tentou comprar nesta aba
+    if (/(^|\.)wiapy\.com/.test((document.referrer.split('/')[2] || ''))) return; // veio do checkout
+    try {
+      var nav = performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'back_forward') return;           // voltou de outra página (ex.: checkout)
+    } catch (e) {}
     url = url + (url.indexOf('?') > 0 ? '&' : '?') + location.search.replace('?', '');
     history.pushState({}, '', location.href);
     history.pushState({}, '', location.href);
     history.pushState({}, '', location.href);
     window.addEventListener('popstate', function () {
-      if (window.__indoParaCheckout) return;
-      setTimeout(function () { location.href = url; }, 1);
+      if (window.__foiCheckout()) return;
+      setTimeout(function () { if (!window.__foiCheckout()) location.href = url; }, 1);
     });
+    // voltou do checkout com a página restaurada do cache: desliga de vez
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) window.__marcarCheckout(); });
   })();
 </script>
 
@@ -799,7 +818,8 @@
     // repassa as UTMs / parâmetros do anúncio para o checkout (rastreio da venda)
     if (base.charAt(0) !== '#' && location.search) base += (base.indexOf('?') > 0 ? '&' : '?') + location.search.slice(1);
     a.href = base;
-    a.addEventListener('click', function () { window.__indoParaCheckout = true; try { if (window.__rastro) window.__rastro.checkout('completo'); } catch (e) {} });
+    a.addEventListener('pointerdown', window.__marcarCheckout); // marca já no toque, antes do clique
+    a.addEventListener('click', function () { window.__marcarCheckout(); try { if (window.__rastro) window.__rastro.checkout('completo'); } catch (e) {} });
   });
 
   // monta os depoimentos ou tira a tela do fluxo
