@@ -14,7 +14,7 @@
 4. **"Precisa de dom? NÃO".** Traz "não se desenha, se conta" e "o pedacinho que se repete" (o mecanismo interno é *O Módulo que se Repete*, mas o nome não aparece no texto). A imagem é o recorte real do gráfico + a faixa inteira do Projeto 14. O cabeçalho da própria página do guia diz "MÓDULO DE REPETIÇÃO"; isso é do entregável e ficou.
 5. **"O material é caro? NÃO".** Compara R$ 12 de custo com R$ 60 a R$ 240 de preço de venda. Tem um carrossel com 8 prints de venda, a conta do custo, os prints de material e a nota sobre a miçanga japonesa original e o tear.
 6. **Depoimentos.** Fica **escondida** enquanto o array estiver vazio (ver abaixo).
-7. **Resultado + TSL**, com plano único de R$ 17,90 (Coleção Completa com os 5 bônus) e a oferta logo depois do produto e dos bônus (24/11).
+7. **Resultado + TSL**, com plano único de R$ 27,00 (Coleção Completa com os 5 bônus) e a oferta logo depois do produto e dos bônus (24/11).
 
 ## O que trocar antes de subir
 
@@ -22,7 +22,7 @@ Tudo fica no objeto `CONFIG`, no topo do `<head>`:
 
 | O quê | Onde | Hoje |
 |---|---|---|
-| Checkout R$ 17,90 (plano único) | `CONFIG.CHECKOUT` | `#TROCAR-CHECKOUT` |
+| Checkout R$ 27,00 (plano único) | `CONFIG.CHECKOUT` | `#TROCAR-CHECKOUT` |
 | Back redirect (/promo) | `CONFIG.PROMO_URL` | `#TROCAR-PROMO`. Enquanto começar com `#`, fica desligado. Na OFERTA.md a promo é R$ 8,90, e a página ainda não existe. |
 | Pixel UTMify | comentário `TROCAR-UTMIFY` no `<head>` | vazio. **Não** reaproveitar o dos brincos. |
 | CashFlow | comentário `TROCAR-CASHFLOW` no `<head>` | vazio |
@@ -122,14 +122,14 @@ São geradas por `node _imagens.cjs`, com ffmpeg, em webp de 2 tamanhos como no 
 - **A tela de custo virou duas:**
   - "O material é caro? Também NÃO" mostra só o custo, os materiais e o tear;
   - "Alguém paga por pulseira de miçanga? Por essa, SIM" mostra os prints de venda e a conta.
-- **Plano único** de R$ 17,90, com tudo incluso. A Essencial saiu.
+- **Plano único** de R$ 27,00, com tudo incluso. A Essencial saiu.
 - **TSL reordenada:** resultado → produto → bônus → oferta → garantia. Depois vêm o reforço (dores, mecanismo, desejo, objeções, vender) com um 2º botão de compra, o FAQ e o P.S.
 
 ## Mudanças de 27/11: TSL V3 "Plano personalizado"
 
 Adaptada da TSL que está no ar nos brincos (`funis/micangasdajuh-quiz`, V3 aprovada em 26/11).
 
-- **Ordem:** vaga confirmada → plano passo a passo → o que vem pronto + carrossel → 5 bônus → preço (plano único R$ 17,90) → garantia → FAQ (7) → preço de novo.
+- **Ordem:** vaga confirmada → plano passo a passo → o que vem pronto + carrossel → 5 bônus → preço (plano único R$ 27,00) → garantia → FAQ (7) → preço de novo.
 - **O plano (Hoje, Dia 1, Primeiras sessões, Depois)** é montado com o nome, a pulseira escolhida, o orçamento, o tempo e o objetivo. Quem não tem tear vê no Dia 1: "Você monta o seu tear com o bônus Monte seu Tear em Casa".
 - **Saiu:** o cartão "Seu perfil" com os medidores (nos brincos ele pediu para tirar) e todo o reforço de baixo (dores, mecanismo, desejo, objeções, vender, P.S.), porque o quiz já mostra isso.
 - **Backup da TSL anterior:** `scratchpad/pulseiras-tsl/index-antes-v3.html` (temporário).
